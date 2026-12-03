@@ -35,14 +35,21 @@
   padding: 0;
 }
 
+html {
+  height: 100%;
+  background-color: #1e293b;
+}
+
 body {
   font-family: 'Inter', sans-serif;
   min-height: 100vh;
+  min-height: 100dvh;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background-color: #e2e8f0; /* Fallback */
+  background-color: #1e293b; /* Fallback */
 }
 
 /* Viewport Container (Responsivo e sem tocar nas bordas) */
@@ -625,12 +632,17 @@ button:hover .cog-icon {
 
 /* Responsividade Mobile */
 @media (max-width: 768px) {
-  /* Recalcular o contêiner geral do iPad */
+  /* Evita glitch de background-attachment: fixed no iOS sobre o safe-area/notch */
+  body {
+    background-attachment: scroll !important;
+  }
+
+  /* Recalcular o contêneir geral do iPad respeitando notch e home indicator */
   .ipad {
     width: calc(100vw - 16px) !important;
-    height: calc(100vh - 16px - env(safe-area-inset-bottom)) !important;
-    height: calc(100dvh - 16px - env(safe-area-inset-bottom)) !important;
-    margin: 8px 8px calc(8px + env(safe-area-inset-bottom)) 8px !important;
+    height: calc(100vh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    margin: calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom)) 8px !important;
     flex-direction: column-reverse !important; /* Barra de navegação na base no celular */
     gap: 8px !important;
   }
