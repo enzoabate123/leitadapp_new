@@ -36,12 +36,17 @@
 }
 
 html {
+  width: 100%;
   height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
   background-color: #1e293b;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   font-family: 'Inter', sans-serif;
+  width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
   height: 100%;
@@ -49,6 +54,7 @@ body {
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  overscroll-behavior: none;
   background-color: #1e293b; /* Fallback */
 }
 
@@ -632,17 +638,41 @@ button:hover .cog-icon {
 
 /* Responsividade Mobile */
 @media (max-width: 768px) {
-  /* Evita glitch de background-attachment: fixed no iOS sobre o safe-area/notch */
-  body {
+  /* Trava o viewport 1:1 no iOS PWA: impede zoom/overscroll/desalinhamento e evita glitch do background fixed */
+  html, body {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: manipulation;
     background-attachment: scroll !important;
   }
 
-  /* Recalcular o contêneir geral do iPad respeitando notch e home indicator */
+  #app {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Evita auto-zoom do iOS Safari ao focar inputs com fonte menor que 16px */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+
+  /* Recalcular o contêiner geral ocupando 100% exato e respeitando notch e home indicator */
   .ipad {
-    width: calc(100vw - 16px) !important;
-    height: calc(100vh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
-    height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
-    margin: calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom)) 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom)) 8px !important;
+    box-sizing: border-box !important;
     flex-direction: column-reverse !important; /* Barra de navegação na base no celular */
     gap: 8px !important;
   }
@@ -669,6 +699,9 @@ button:hover .cog-icon {
 
   /* Painel principal de vidro */
   .glass {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
     padding: 16px !important;
     border-radius: 24px !important;
   }

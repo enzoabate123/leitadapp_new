@@ -13,11 +13,23 @@ export function applyGlobalBackground(bgType, customUrl = '') {
     url = customUrl;
   }
   
+  const targets = [document.documentElement, document.body];
   if (bgType === 'stripes' || !url) {
-    document.body.style.background = "repeating-linear-gradient(-45deg, #f0f4f8, #f0f4f8 10px, #e2e8f0 10px, #e2e8f0 20px)";
+    targets.forEach((el) => {
+      el.style.backgroundImage = "repeating-linear-gradient(-45deg, #f0f4f8, #f0f4f8 10px, #e2e8f0 10px, #e2e8f0 20px)";
+      el.style.backgroundRepeat = 'repeat';
+      el.style.backgroundPosition = 'center center';
+      el.style.backgroundSize = 'auto';
+      el.style.backgroundAttachment = 'scroll';
+    });
   } else {
-    document.body.style.background = `url('${url}') no-repeat center center fixed`;
-    document.body.style.backgroundSize = 'cover';
+    targets.forEach((el) => {
+      el.style.backgroundImage = `url('${url}')`;
+      el.style.backgroundRepeat = 'no-repeat';
+      el.style.backgroundPosition = 'center center';
+      el.style.backgroundSize = 'cover';
+      el.style.backgroundAttachment = 'fixed';
+    });
   }
 
   localStorage.setItem('app-background', bgType);
